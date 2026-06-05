@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+  e2e:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+      - name: Start emulators
+        run: |
+          firebase emulators:start --only auth,firestore --project lattice-e2e &
+          EMULATOR_PID=$!
+          for i in {1..30}; do
+            if curl -s -o /dev/null -w "%{http_code}" http://localhost:8080 | grep -qE "200|400"; then
+              break
+            fi
+            sleep 2
+          done
+          echo "Emulators up."
+      - run: npx playwright install --with-deps chromium
+      - name: Run e2e (ubuntu)
+        if: matrix.os == 'ubuntu-latest'
+        run: xvfb-run --auto-servernum npm run e2e
+      - name: Run e2e (windows/macos)
+        if: matrix.os != 'ubuntu-latest'
+        run: npm run e2e

@@ -1,0 +1,117 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  padding: 0 var(--space-3);
+  height: 32px;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--bg-muted);
+  border-color: var(--border-strong);
+}
+
+.button:active {
+  background: var(--bg-subtle);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.size-sm {
+  height: 28px;
+  font-size: var(--font-size-xs);
+  padding: 0 var(--space-2);
+}
+
+.size-md {
+  height: 32px;
+  font-size: var(--font-size-sm);
+  padding: 0 var(--space-3);
+}
+
+.size-lg {
+  height: 40px;
+  font-size: var(--font-size-md);
+  padding: 0 var(--space-4);
+}
+
+.variant-solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.variant-solid:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.variant-solid:active {
+  background: var(--accent-hover);
+}
+
+.variant-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-muted);
+}
+
+.variant-ghost:hover {
+  background: var(--bg-muted);
+  color: var(--fg);
+  border-color: transparent;
+}
+
+.variant-outline {
+  background: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.variant-outline:hover {
+  background: var(--bg-subtle);
+  border-color: var(--fg-muted);
+}
+
+.variant-text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg);
+  height: auto;
+  padding: 0;
+  font-weight: 500;
+}
+
+.variant-text:hover {
+  text-decoration: underline;
+  background: transparent;
+  border-color: transparent;
+}
+
+.variant-danger {
+  background: var(--bg);
+  border-color: var(--border);
+  color: #b91c1c;
+}
+
+.variant-danger:hover {
+  background: rgba(185, 28, 28, 0.06);
+  border-color: #b91c1c;
+}

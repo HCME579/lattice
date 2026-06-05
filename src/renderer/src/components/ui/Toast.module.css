@@ -1,0 +1,111 @@
+.viewport {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  gap: var(--space-2);
+  width: 360px;
+  max-width: 100vw;
+  margin: 0;
+  list-style: none;
+  z-index: 70;
+  outline: none;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.toast[data-state='open'] {
+  animation: toastSlideIn var(--duration-base) var(--ease-out);
+}
+
+.toast[data-state='closed'] {
+  animation: toastFadeOut var(--duration-fast) var(--ease-out);
+}
+
+.toast[data-swipe='move'] {
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+
+.toast[data-swipe='cancel'] {
+  transform: translateX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.toast[data-swipe='end'] {
+  animation: toastSwipeOut var(--duration-fast) var(--ease-out);
+}
+
+.title {
+  grid-column: 1;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.description {
+  grid-column: 1 / -1;
+  font-size: var(--font-size-sm);
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+.action {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.close {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--fg-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+.close:hover {
+  background: var(--bg-muted);
+  color: var(--fg);
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(calc(100% + var(--space-4)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes toastSwipeOut {
+  from {
+    transform: translateX(var(--radix-toast-swipe-end-x));
+  }
+  to {
+    transform: translateX(calc(100% + var(--space-4)));
+  }
+}
